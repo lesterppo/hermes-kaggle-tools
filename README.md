@@ -19,6 +19,7 @@ cd hermes-kaggle-tools
 | `kg.py` | Main CLI — 20 commands for notebook lifecycle management |
 | `oauth_login.py` | One-time OAuth authentication helper |
 | `medgemma_deploy.py` | Deploy template for GGUF models on Kaggle GPU (with vision) |
+| `unimerge_qwen4_35b_kaggle.py` | Uni-Merge-Qwen4-35B-A3B Q4_K_S + PLE deep-test kernel for Kaggle 2×T4 (GREEN 2026-12-30) |
 | `medgemma` | Chat CLI for deployed LLMs — text + image analysis |
 | `SKILL.md` | AI agent skill — load this in Hermes for guided workflows |
 | `AGENTS.md` | AI coding agent guide — design patterns, API internals, vision setup |
@@ -52,6 +53,12 @@ medgemma save-url URL             # Persist API URL
 ```
 
 All commands output JSON on stdout: `{"ok": true, "summary": "..."}`. Large outputs (logs, files) go to `~/.hermes/kaggle_output/`.
+
+## Proven model recipe
+
+Uni-Merge-Qwen4-35B-A3B (35B MoE merge) on Kaggle 2×T4: Q4_K_S + mandatory PLE engram,
+battery 12/12, decode 36.2 tok/s, VRAM ~10.5GB/card. Recipe, Q3/Q4 paired numbers, and the
+PLE + CUDA library-path pitfalls: [docs/unimerge-qwen4-35b-kaggle.md](docs/unimerge-qwen4-35b-kaggle.md).
 
 ## Requirements
 
